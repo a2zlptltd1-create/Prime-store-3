@@ -11,8 +11,8 @@ import { toast } from 'sonner'
 import { fetchJson } from '@/lib/use-data'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const SHIPPING_THRESHOLD = 150
-const SHIPPING_FEE = 12
+const SHIPPING_THRESHOLD = 5000 // Rs. 5,000 — free shipping threshold (PKR)
+const SHIPPING_FEE = 250 // Rs. 250 — standard shipping fee (PKR)
 
 export function CartPage() {
   const items = useCart((s) => s.items)
@@ -165,7 +165,7 @@ export function CartPage() {
               )}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <span className="text-[11px] text-muted-foreground">Try:</span>
-                {['PRIME10', 'WELCOME20', 'FLAT50'].map((c) => (
+                {['PRIME10', 'WELCOME20', 'FLAT500'].map((c) => (
                   <button key={c} onClick={() => setCode(c)} className="rounded border border-dashed border-border px-1.5 py-0.5 text-[10px] font-mono text-gold hover:bg-muted">{c}</button>
                 ))}
               </div>

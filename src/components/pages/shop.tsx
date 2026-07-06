@@ -21,7 +21,7 @@ const SORTS = [
   { value: 'price-desc', label: 'Price: High to Low' },
 ]
 
-const PRICE_MAX = 500
+const PRICE_MAX = 10000 // Rs. 10,000 — max price filter (PKR)
 
 export function ShopPage({ initialCategory, initialQuery }: { initialCategory?: string; initialQuery?: string }) {
   const categories = useCategories()
@@ -94,9 +94,9 @@ export function ShopPage({ initialCategory, initialQuery }: { initialCategory?: 
             className="py-2"
           />
           <div className="mt-3 flex items-center justify-between text-sm">
-            <span className="rounded-md bg-muted px-2 py-1 font-medium tabular-nums">${priceRange[0]}</span>
+            <span className="rounded-md bg-muted px-2 py-1 font-medium tabular-nums">Rs. {priceRange[0].toLocaleString('en-US')}</span>
             <span className="text-muted-foreground">to</span>
-            <span className="rounded-md bg-muted px-2 py-1 font-medium tabular-nums">${priceRange[1]}</span>
+            <span className="rounded-md bg-muted px-2 py-1 font-medium tabular-nums">Rs. {priceRange[1].toLocaleString('en-US')}</span>
           </div>
           <Button onClick={applyPrice} size="sm" className="mt-3 w-full">Apply Price</Button>
         </div>

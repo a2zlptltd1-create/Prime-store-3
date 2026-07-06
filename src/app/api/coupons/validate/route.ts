@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   }
   if (subtotal < coupon.minOrder) {
     return NextResponse.json({
-      error: `Minimum order of $${coupon.minOrder} required for this coupon`,
+      error: `Minimum order of Rs. ${coupon.minOrder.toLocaleString('en-US')} required for this coupon`,
     }, { status: 400 })
   }
   const discount =

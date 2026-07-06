@@ -50,7 +50,7 @@ export function Header() {
       {/* Announcement bar */}
       <div className="bg-[#0E0E0E] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-6 px-4 py-2 text-[11px] tracking-wide">
-          <span className="hidden sm:inline">✦ Free express shipping over $150</span>
+          <span className="hidden sm:inline">✦ Free express shipping over Rs. 5,000</span>
           <span className="text-gold">Use code <strong className="font-semibold">WELCOME20</strong> for 20% off your first order</span>
           <span className="hidden sm:inline">✦ Easy 30-day returns</span>
         </div>

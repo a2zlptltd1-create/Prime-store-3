@@ -211,7 +211,7 @@ export function HomePage() {
               Get <span className="gold-text-gradient">20% Off</span> Your First Order
             </h2>
             <p className="mx-auto mt-4 max-w-md text-sm text-white/70">
-              Use code <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono font-semibold text-gold">WELCOME20</span> at checkout. Valid on orders over $200.
+              Use code <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono font-semibold text-gold">WELCOME20</span> at checkout. Valid on orders over Rs. 8,000.
             </p>
             <button
               onClick={() => navigate({ name: 'shop' })}

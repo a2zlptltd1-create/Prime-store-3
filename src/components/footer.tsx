@@ -51,7 +51,7 @@ export function Footer() {
       <div className="border-b border-white/10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 lg:px-6">
           {[
-            { icon: Truck, title: 'Free Shipping', desc: 'On orders over $150' },
+            { icon: Truck, title: 'Free Shipping', desc: 'On orders over Rs. 5,000' },
             { icon: RefreshCw, title: 'Easy Returns', desc: '30-day return policy' },
             { icon: ShieldCheck, title: 'Secure Payment', desc: 'Encrypted checkout' },
             { icon: Headset, title: '24/7 Support', desc: 'Dedicated assistance' },

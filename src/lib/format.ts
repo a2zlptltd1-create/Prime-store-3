@@ -1,5 +1,7 @@
 export function formatPrice(n: number) {
-  return '$' + n.toFixed(2)
+  // Pakistani Rupee formatting: "Rs. 2,499" (whole rupees, comma separators)
+  const rounded = Math.round(n)
+  return 'Rs. ' + rounded.toLocaleString('en-US')
 }
 
 export function classNames(...c: (string | false | null | undefined)[]) {

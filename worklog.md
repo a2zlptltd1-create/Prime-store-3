@@ -42,3 +42,26 @@ Stage Summary:
 - Demo accounts: admin@primestore.com / admin123 (admin panel), demo@primestore.com / demo1234 (customer)
 - All 12 requested pages + features implemented: cart, wishlist, filters, search, account dashboard w/ order tracking, coupon system, 4 payment methods, admin panel, mobile responsive, black-gold premium design, preloader, smooth animations
 - 24 products seeded across Clothes/Shoes/Cosmetics with reviews and discounts
+
+---
+Task ID: 16
+Agent: orchestrator
+Task: Localize PrimeStore for Pakistan (PKR pricing, remove duplicate products, Pakistani checkout)
+
+Work Log:
+- formatPrice: changed from '$X.XX' to 'Rs. X,XXX' (whole rupees, comma separators, en-US grouping)
+- Seed: reduced from 24 → 12 unique products (4 per category), each with a UNIQUE image (removed the 4 duplicate-image products per category). Set realistic PKR prices: Clothes Rs. 3,999–6,999, Shoes Rs. 4,999–7,499, Cosmetics Rs. 1,299–4,999 (compare-at prices ~30% higher)
+- Coupons (PKR): PRIME10 (10%, min Rs. 3,000), WELCOME20 (20%, min Rs. 8,000), FLAT500 (Rs. 500 off, min Rs. 3,000) — renamed FLAT50→FLAT500, wiped & recreated coupons so values update on re-seed
+- Sample order: now PKR (subtotal Rs. 6,999, discount Rs. 700, total Rs. 6,299, COD) — fixed seed to always recreate so stale USD order replaced
+- Cart: SHIPPING_THRESHOLD 150→Rs. 5,000, SHIPPING_FEE 12→Rs. 250, coupon try-list FLAT50→FLAT500
+- Checkout: SHIPPING_THRESHOLD/FE→PKR, City→Select dropdown of 12 Pakistani cities (Lahore/Karachi/Islamabad/Rawalpindi/Faisalabad/Multan/Peshawar/Quetta/Hyderabad/Sialkot/Gujranwala/Bahawalpur) with auto-ZIP fill, Country→Select defaulting to Pakistan, Phone placeholder→+92 3XX XXXXXXX
+- Home: discount banner "over $200"→"over Rs. 8,000"; Header announcement "over $150"→"over Rs. 5,000"; Footer feature strip "over $150"→"over Rs. 5,000"; Product detail shipping "over $150"→"over Rs. 5,000" + "across Pakistan"
+- Shop: PRICE_MAX 500→10,000 (PKR); price range labels "$X"→"Rs. X"
+- Admin: product form labels "Price ($)"→"Price (Rs.)", "Compare At ($)"→"Compare At (Rs.)"
+- Coupons validate API: error message "$X"→"Rs. X"
+- Re-seeded DB. Lint: 0 errors. Full USD sweep: no $ or USD anywhere in src
+- Agent Browser verified: home/shop/cart/checkout/order all show Rs. with no USD; 12 unique products (4 per cat, unique images+slugs); checkout city dropdown works (Karachi auto-fills ZIP 74000); +92 phone format; placed test order PS-253550 (PKR); demo customer order PS-100001 now Rs. 6,299
+- VLM confirmed: no USD symbol, design premium & intact
+
+Stage Summary:
+- PrimeStore is now fully localized for Pakistan: all prices in PKR (Rs.), 12 unique products (no duplicates), Pakistani checkout (city dropdown, +92 phone, auto ZIP, Pakistan default), PKR shipping/totals/coupons. UI/UX unchanged except localization. Responsive & fully functional.

@@ -10,12 +10,29 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { toast } from 'sonner'
 import { fetchJson } from '@/lib/use-data'
 import { motion } from 'framer-motion'
 
-const SHIPPING_THRESHOLD = 150
-const SHIPPING_FEE = 12
+const SHIPPING_THRESHOLD = 5000 // Rs. 5,000 — free shipping threshold (PKR)
+const SHIPPING_FEE = 250 // Rs. 250 — standard shipping fee (PKR)
+
+// Pakistani cities with their postal codes
+const PAK_CITIES: { name: string; zip: string }[] = [
+  { name: 'Lahore', zip: '54000' },
+  { name: 'Karachi', zip: '74000' },
+  { name: 'Islamabad', zip: '44000' },
+  { name: 'Rawalpindi', zip: '46000' },
+  { name: 'Faisalabad', zip: '38000' },
+  { name: 'Multan', zip: '60000' },
+  { name: 'Peshawar', zip: '25000' },
+  { name: 'Quetta', zip: '87300' },
+  { name: 'Hyderabad', zip: '71000' },
+  { name: 'Sialkot', zip: '51310' },
+  { name: 'Gujranwala', zip: '52250' },
+  { name: 'Bahawalpur', zip: '63100' },
+]
 
 const PAYMENTS = [
   { id: 'card', label: 'Credit / Debit Card', desc: 'Visa, Mastercard', icon: CreditCard, value: 'Credit Card' },
@@ -138,7 +155,7 @@ export function CheckoutPage() {
               </div>
               <div>
                 <Label>Phone *</Label>
-                <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+92 300 1234567" className="mt-1" />
+                <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1" />
               </div>
               <div className="sm:col-span-2">
                 <Label>Street Address *</Label>
@@ -146,11 +163,27 @@ export function CheckoutPage() {
               </div>
               <div>
                 <Label>City *</Label>
-                <Input value={form.city} onChange={(e) => set('city', e.target.value)} placeholder="Lahore" className="mt-1" />
+                <Select
+                  value={form.city}
+                  onValueChange={(v) => {
+                    const city = PAK_CITIES.find((c) => c.name === v)
+                    setForm((f) => ({ ...f, city: v, zip: city?.zip || f.zip }))
+                  }}
+                >
+                  <SelectTrigger className="mt-1"><SelectValue placeholder="Select city" /></SelectTrigger>
+                  <SelectContent>
+                    {PAK_CITIES.map((c) => <SelectItem key={c.name} value={c.name}>{c.name}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               </div>
               <div>
                 <Label>Country *</Label>
-                <Input value={form.country} onChange={(e) => set('country', e.target.value)} placeholder="Pakistan" className="mt-1" />
+                <Select value={form.country} onValueChange={(v) => set('country', v)}>
+                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Pakistan">Pakistan</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div>
                 <Label>ZIP / Postal Code</Label>

@@ -242,7 +242,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
           {/* assurances */}
           <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-6">
             {[
-              { icon: Truck, title: 'Free Shipping', desc: 'Over $150' },
+              { icon: Truck, title: 'Free Shipping', desc: 'Over Rs. 5,000' },
               { icon: RefreshCw, title: '30-Day Returns', desc: 'Easy & free' },
               { icon: ShieldCheck, title: 'Secure Payment', desc: 'Encrypted' },
             ].map((a) => (
@@ -283,7 +283,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
               <div className="rounded-2xl border border-border p-5">
                 <Truck className="h-6 w-6 text-gold" />
                 <h4 className="mt-3 font-semibold">Shipping</h4>
-                <p className="mt-2 text-sm text-muted-foreground">Free express shipping on orders over $150. Standard delivery 3–5 business days. International shipping available.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Free express shipping on orders over Rs. 5,000. Standard delivery 3–5 business days across Pakistan.</p>
               </div>
               <div className="rounded-2xl border border-border p-5">
                 <RefreshCw className="h-6 w-6 text-gold" />
