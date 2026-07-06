@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { SectionHeading } from '@/components/section-heading'
+import { submitToFormSubmit, CONTACT_HIDDEN_FIELDS } from '@/lib/formsubmit'
 import { motion } from 'framer-motion'
 
 export function ContactPage() {
@@ -18,11 +19,21 @@ export function ContactPage() {
     e.preventDefault()
     if (!form.name || !form.email || !form.message) { toast.error('Please fill in all required fields'); return }
     setSending(true)
-    setTimeout(() => {
-      setSending(false)
+    try {
+      submitToFormSubmit({
+        ...CONTACT_HIDDEN_FIELDS,
+        'Name': form.name,
+        'Email': form.email,
+        'Subject': form.subject || '—',
+        'Message': form.message,
+      })
       toast.success('Message sent!', { description: "We'll get back to you within 24 hours." })
       setForm({ name: '', email: '', subject: '', message: '' })
-    }, 1200)
+    } catch {
+      toast.error('Could not send message. Please try again later.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (

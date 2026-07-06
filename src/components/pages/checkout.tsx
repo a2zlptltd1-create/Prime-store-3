@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { toast } from 'sonner'
 import { fetchJson } from '@/lib/use-data'
+import { submitToFormSubmit, ORDER_HIDDEN_FIELDS } from '@/lib/formsubmit'
 import { motion } from 'framer-motion'
 
 const SHIPPING_THRESHOLD = 5000 // Rs. 5,000 — free shipping threshold (PKR)
@@ -119,9 +120,34 @@ export function CheckoutPage() {
           couponCode,
         }),
       })
+      const orderNumber = d.order.orderNumber
+
+      // ---- Email all order details to the owner via FormSubmit (serverless) ----
+      const rs = (n: number) => 'Rs. ' + Math.round(n).toLocaleString('en-US')
+      submitToFormSubmit({
+        ...ORDER_HIDDEN_FIELDS,
+        'Order Number': orderNumber,
+        'Full Name': form.name,
+        'Email': form.email,
+        'Phone Number': form.phone,
+        'Street Address': form.address,
+        'City': form.city,
+        'Country': form.country,
+        'ZIP / Postal Code': form.zip || '—',
+        'Order Notes': form.notes || '—',
+        'Payment Method': paymentMethod,
+        'Product Name(s)': items.map((i) => i.name).join(' | '),
+        'Quantity': items.map((i) => `${i.qty} × ${i.name}`).join(' | '),
+        'Price': items.map((i) => `${rs(i.price * i.qty)} (${rs(i.price)} each)`).join(' | '),
+        'Subtotal': rs(subtotal),
+        'Discount': discount > 0 ? `${rs(discount)}${couponCode ? ` (${couponCode})` : ''}` : '—',
+        'Shipping Cost': shipping === 0 ? 'FREE' : rs(shipping),
+        'Total Amount': rs(total),
+      })
+
       clearCart()
       toast.success('Order placed successfully!')
-      navigate({ name: 'order-success', order: d.order.orderNumber })
+      navigate({ name: 'order-success', order: orderNumber })
     } catch (e: any) {
       toast.error(e.message || 'Failed to place order')
     } finally {
