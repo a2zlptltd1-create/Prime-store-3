@@ -9,7 +9,6 @@ import { formatPrice, discountPercent } from '@/lib/format'
 import { useCart, useWishlist } from '@/lib/stores'
 import { navigate } from '@/lib/router'
 import { toast } from 'sonner'
-import { useAuth } from '@/lib/stores'
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const addItem = useCart((s) => s.addItem)
@@ -39,10 +38,10 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
-      className="group relative flex cursor-pointer flex-col"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
       onClick={go}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+      <div className="relative aspect-square overflow-hidden bg-muted/40">
         {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-muted" />}
         <Image
           src={product.images[0] || '/images/products/placeholder.png'}
@@ -50,8 +49,8 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           onLoad={() => setImgLoaded(true)}
-          className={classNames_(
-            'object-cover transition-all duration-700 group-hover:scale-105',
+          className={cx(
+            'object-cover transition-transform duration-700 ease-out group-hover:scale-110',
             imgLoaded ? 'opacity-100' : 'opacity-0'
           )}
         />
@@ -68,42 +67,29 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
               New
             </span>
           )}
-          {product.featured && !product.newArrival && (
-            <span className="rounded-full border border-gold/40 bg-background/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
-              Featured
-            </span>
-          )}
         </div>
 
         {/* wishlist */}
         <button
           onClick={toggleWish}
           aria-label="Toggle wishlist"
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/85 backdrop-blur transition hover:bg-background"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/90 backdrop-blur transition hover:bg-background"
         >
-          <Heart className={classNames_('h-4 w-4', isWishlisted ? 'fill-gold text-gold' : 'text-foreground')} />
+          <Heart className={cx('h-4 w-4', isWishlisted ? 'fill-gold text-gold' : 'text-foreground')} />
         </button>
 
-        {/* hover actions */}
-        <div className="absolute inset-x-3 bottom-3 flex translate-y-3 gap-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <button
-            onClick={quickAdd}
-            className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#0E0E0E] text-xs font-semibold uppercase tracking-wider text-white shadow-luxe transition hover:bg-[#1c1c1c]"
-          >
-            <ShoppingBag className="h-4 w-4" /> Add
-          </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); go() }}
-            aria-label="Quick view"
-            className="grid h-10 w-10 place-items-center rounded-full bg-background text-foreground shadow-luxe transition hover:bg-muted"
-          >
-            <Eye className="h-4 w-4" />
-          </button>
-        </div>
+        {/* quick view (appears on hover) */}
+        <button
+          onClick={(e) => { e.stopPropagation(); go() }}
+          aria-label="Quick view"
+          className="absolute bottom-3 right-3 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-background/90 text-foreground opacity-0 shadow backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-background"
+        >
+          <Eye className="h-4 w-4" />
+        </button>
       </div>
 
       {/* info */}
-      <div className="mt-3 flex flex-col gap-1">
+      <div className="flex flex-1 flex-col gap-1.5 p-4">
         <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
           <Star className="h-3 w-3 fill-gold text-gold" />
           <span className="tabular-nums">{product.rating.toFixed(1)}</span>
@@ -113,16 +99,24 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           {product.name}
         </h3>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-foreground">{formatPrice(product.price)}</span>
+          <span className="text-base font-semibold text-foreground">{formatPrice(product.price)}</span>
           {product.compareAtPrice && (
             <span className="text-xs text-muted-foreground line-through">{formatPrice(product.compareAtPrice)}</span>
           )}
         </div>
+
+        {/* Add to Cart — always visible */}
+        <button
+          onClick={quickAdd}
+          className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0E0E0E] text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1c1c1c] active:scale-[0.98]"
+        >
+          <ShoppingBag className="h-4 w-4" /> Add to Cart
+        </button>
       </div>
     </motion.div>
   )
 }
 
-function classNames_(...c: (string | false | null | undefined)[]) {
+function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(' ')
 }

@@ -89,3 +89,27 @@ Work Log:
 
 Stage Summary:
 - Both checkout and contact forms are connected to FormSubmit.co (POST to habib@a2zglobal.co) with all required hidden fields and all form/order data. Uses native form POST via hidden iframe (no CORS, no server code, UI/UX completely unchanged). FormSubmit's one-time activation applies: the first real submission triggers a confirmation email to the owner, after which all order details are delivered.
+
+---
+Task ID: 18
+Agent: orchestrator
+Task: Rebuild catalog with 12 products in 6 categories + clean shop UI
+
+Work Log:
+- Generated 12 new product images (clean white-bg product photography) via z-ai image-gen:
+  Makeup & Beauty: eyeshadow-palette, night-cream, lipstick
+  Perfumes: elixir-noir-perfume
+  Footwear Men: brown-brogue-shoes, white-sneakers
+  Footwear Women: gold-heel-sandals, black-strap-heels
+  Clothing Men: navy-blue-shirt, black-blazer, blue-jeans
+  Clothing Women: camel-sweater
+- Re-seeded DB: 6 categories (makeup-beauty, perfumes, footwear-men, footwear-women, clothing-men, clothing-women) + 12 unique products with realistic PKR prices (Rs. 1,299–7,999) + compare-at prices
+- ProductCard refined: white rounded-2xl card with subtle shadow, hover lift (-translate-y-1 + shadow-md), aspect-square image with hover zoom (group-hover:scale-110), always-visible "Add to Cart" button, wishlist + quick-view buttons
+- Shop page: added top category filter pill bar (horizontal scrollable, 6 categories + All), 4-column grid on xl, 3-col on lg, 2-col on mobile; PRICE_MAX raised to Rs. 12,000 to fit new pricing; kept price sidebar + search + sort
+- Category pages: work as-is with new categories (hero banner reuses category image)
+- Lint: 0 errors. Dev log: clean.
+- Agent Browser verified: shop shows 12 products in 4-col grid; 6 category pills present; clicking Makeup & Beauty → 3 products, Clothing (Men) → 3 products, Perfumes → 1 product; mobile (390px) → 2-col grid + horizontal pills; 12 Add to Cart buttons; category page works
+- VLM confirmed: clean rounded cards with subtle shadows, category filter pill bar, white-bg product images, 4-column grid, Add to Cart on each card, modern minimal clean design
+
+Stage Summary:
+- Catalog rebuilt with exactly 12 products in 6 categories as specified. Shop page has a top category filter pill bar, 4-col desktop / 2-col mobile grid, clean white product cards with rounded corners + subtle shadow + hover image zoom + Add to Cart button. Fully responsive, PKR pricing, all existing functionality (cart/checkout/auth/admin) intact.
