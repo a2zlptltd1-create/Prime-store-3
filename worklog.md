@@ -113,3 +113,26 @@ Work Log:
 
 Stage Summary:
 - Catalog rebuilt with exactly 12 products in 6 categories as specified. Shop page has a top category filter pill bar, 4-col desktop / 2-col mobile grid, clean white product cards with rounded corners + subtle shadow + hover image zoom + Add to Cart button. Fully responsive, PKR pricing, all existing functionality (cart/checkout/auth/admin) intact.
+
+---
+Task ID: 19
+Agent: orchestrator
+Task: Use real uploaded product images (12 files) across 6 categories
+
+Work Log:
+- Identified 12 uploaded images via VLM (z-ai vision CLI): 12.jpg=blue dress shirt, 13.png=black blazer, 14.jpg=blue jeans, 15.webp=beige sweater, 16.webp=black heeled sandals, 17.jpg=white sneakers, 18.webp=perfume, 19.jpg=gold sandals, 20.jpg=brown brogue shoes, 21.webp=lipstick, 22.webp=night cream, 23.jpg=eyeshadow palette
+- Copied all 12 to public/products-v3/ with descriptive names preserving original extensions (.jpg/.png/.webp)
+- Updated seed.ts: categories + products now reference /products-v3/ paths with correct extensions; image path construction changed from `/products-v2/${p.img}.png` to `/products-v3/${p.img}`
+- Category mapping (VLM-verified):
+  Makeup & Beauty: eyeshadow-palette.jpg, night-cream.webp, lipstick.webp
+  Perfumes: elixir-noir-perfume.webp
+  Footwear (Men): brown-brogue-shoes.jpg, white-sneakers.jpg
+  Footwear (Women): gold-heel-sandals.jpg, black-strap-heels.webp
+  Clothing (Men): navy-blue-shirt.jpg, black-blazer.png, blue-jeans.jpg
+  Clothing (Women): camel-sweater.webp
+- Re-seeded DB. Lint: 0 errors. Dev log: clean.
+- Agent Browser verified: shop shows 12 products with real uploaded images (all 12 loaded, 0 broken); 4-col desktop grid; category filter works (Makeup & Beauty→3, Footwear Men→2); category page shows real images + hero banner; mobile 390px → 2-col grid
+- VLM confirmed: real product photos visible, clean rounded cards with subtle shadows, category filter pill bar, 4-column grid, Add to Cart on each card, modern minimal clean design, no broken images
+
+Stage Summary:
+- All 12 real uploaded product images are now used across the shop and 6 category pages. Each product card shows the real image, name, PKR price, and Add to Cart button. Grid is 4-col desktop / 2-col mobile. Top category filter pill bar works. Hover image zoom intact. Fully responsive. No broken images.
